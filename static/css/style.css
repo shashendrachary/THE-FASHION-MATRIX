@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9800, #ffd54f);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: #ffffff;
+  width: 420px;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.container.wide {
+  width: 900px;
+}
+
+h1, h3 {
+  color: #e65100;
+}
+
+button {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.secondary {
+  background: #ffa000;
+  margin-bottom: 15px;
+}
+
+.tone {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f57c00;
+}
+
+.columns {
+  display: flex;
+  gap: 30px;
+}
+
+.card {
+  flex: 1;
+  background: #fff8e1;
+  padding: 22px;
+  border-radius: 15px;
+}
+
+.products li {
+  margin-bottom: 15px;
+}
+
+.product-name {
+  font-weight: 600;
+  color: #333;
+}
+
+a {
+  color: #ff6f00;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  background: #d32f2f;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}

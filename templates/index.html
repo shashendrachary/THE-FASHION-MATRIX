@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fashion Styling Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container {% if skin_tone %}wide{% endif %}">
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% if not skin_tone %}
+<h1>Fashion Styling Assistant</h1>
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+  <input type="file" name="image" required>
+  <button type="submit">Get Recommendations</button>
+</form>
+
+{% else %}
+<form action="/" method="get">
+  <button class="secondary">＋ Add New File</button>
+</form>
+
+<p class="tone">Skin Tone: <b>{{ skin_tone }}</b></p>
+
+<div class="columns">
+
+  <div class="card">
+    <h3>Styling Recommendations</h3>
+    <ul>
+      {% for s in styles %}
+      <li>{{ s }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Recommended Products</h3>
+    <ul class="products">
+      {% for p in products %}
+      <li>
+        <div class="product-name">{{ p.name }}</div>
+        <a href="{{ p.link }}" target="_blank">View Product</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>
